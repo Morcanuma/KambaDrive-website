@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KambaDrive — A app de corridas de Luanda. Motoristas definem o preco, 0% comissao. Passageiros pagam menos.">
+  <title>KambaDrive — Mobilidade para Luanda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">K</span>
+        Kamba<span class="text-gold">Drive</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Inicio</a>
+        <a href="pages/motoristas.html">Motoristas</a>
+        <a href="pages/passageiros.html">Passageiros</a>
+        <a href="pages/sobre.html">Sobre</a>
+        <a href="pages/noticias.html">Noticias</a>
+        <a href="pages/faq.html">FAQ</a>
+        <a href="pages/contacto.html">Contacto</a>
+        <a href="#pre-registo" class="btn btn-gold btn-sm nav-cta">Pre-Registo</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Mobilidade justa<br>para <span class="highlight">Luanda</span></h1>
+        <p>Motoristas definem o preco e ficam com 100% do valor. Passageiros pagam menos e escolhem motoristas de confianca. Sem comissoes. Sem surpresas.</p>
+        <div class="hero-buttons">
+          <a href="#pre-registo" class="btn btn-gold btn-lg">Fazer Pre-Registo</a>
+          <a href="pages/motoristas.html" class="btn btn-outline btn-lg">Sou Motorista</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-phone">
+          <div class="hero-phone-screen">
+            <div class="phone-logo">K<span class="phone-gold">D</span></div>
+            <div class="phone-map-placeholder"></div>
+            <div class="phone-btn-placeholder">Pedir Corrida</div>
+            <div class="phone-tagline">Luanda, Angola</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Missao -->
+  <section class="section section-surface" id="missao">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">A Nossa Missao</span>
+        <h2>Porque existimos</h2>
+        <p>Acreditamos que a mobilidade em Luanda pode ser melhor — para quem conduz e para quem viaja.</p>
+      </div>
+      <div class="mission-grid">
+        <div class="mission-card">
+          <div class="mission-icon">&#9878;</div>
+          <h3>Justica para motoristas</h3>
+          <p>Zero comissao. O motorista define a tarifa e fica com tudo. Paga apenas uma assinatura fixa e previsivel.</p>
+        </div>
+        <div class="mission-card">
+          <div class="mission-icon">&#9733;</div>
+          <h3>Confianca para passageiros</h3>
+          <p>Escolhe motoristas favoritos, ve o preco antes de pedir, e viaja com quem confias.</p>
+        </div>
+        <div class="mission-card">
+          <div class="mission-icon">&#127468;&#127462;</div>
+          <h3>Feito para Angola</h3>
+          <p>Desenhado para as ruas de Luanda, com pagamento via Multicaixa Express e suporte local.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Para Motoristas -->
+  <section class="section">
+    <div class="container">
+      <div class="feature-row">
+        <div class="feature-content">
+          <span class="section-label">Para Motoristas</span>
+          <h2>O teu carro, o teu negocio</h2>
+          <p>No KambaDrive, tu decides quanto cobras. Nao ha algoritmo a definir o teu preco — es tu quem manda.</p>
+          <ul class="feature-list">
+            <li><span class="check">&#10003;</span> 0% de comissao — ficas com 100% da corrida</li>
+            <li><span class="check">&#10003;</span> Tu defines o preco por km e por minuto</li>
+            <li><span class="check">&#10003;</span> Assinatura simples: semanal ou mensal</li>
+            <li><span class="check">&#10003;</span> Dashboard de ganhos em tempo real</li>
+          </ul>
+          <a href="pages/motoristas.html" class="btn btn-primary">Saber Mais</a>
+        </div>
+        <div class="feature-visual">
+          <div class="feature-card-stack">
+            <div class="feature-demo-card dark">
+              <p>Ganhos de hoje</p>
+              <div class="demo-price">
+                <span class="amount">32.500</span>
+                <span class="currency">Kz</span>
+              </div>
+              <div style="margin-top: 8px;"><span class="demo-badge">+12% vs ontem</span></div>
+            </div>
+            <div class="feature-demo-card">
+              <p style="font-weight:600; color: var(--text-primary); margin-bottom: 4px;">Comissao KambaDrive</p>
+              <div class="demo-price">
+                <span class="amount" style="color: var(--success);">0%</span>
+              </div>
+              <p style="font-size: 0.85rem; margin-top: 4px;">Sempre. Para sempre.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Para Passageiros -->
+  <section class="section section-surface">
+    <div class="container">
+      <div class="feature-row reverse">
+        <div class="feature-content">
+          <span class="section-label">Para Passageiros</span>
+          <h2>Viaja com confianca, paga menos</h2>
+          <p>Sem intermediarios a inflacionar precos. Pedes a corrida, ves o preco, e viajas com motoristas que conheces.</p>
+          <ul class="feature-list">
+            <li><span class="check">&#10003;</span> Precos mais baixos — sem comissao escondida</li>
+            <li><span class="check">&#10003;</span> Escolhe motoristas favoritos</li>
+            <li><span class="check">&#10003;</span> Pagamento por Multicaixa Express</li>
+            <li><span class="check">&#10003;</span> Rastreamento em tempo real</li>
+          </ul>
+          <a href="pages/passageiros.html" class="btn btn-primary">Saber Mais</a>
+        </div>
+        <div class="feature-visual">
+          <div class="feature-card-stack">
+            <div class="feature-demo-card">
+              <p style="font-weight:600; color: var(--text-primary); margin-bottom: 8px;">A tua corrida</p>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                  <p style="font-size:0.85rem;">Talatona &rarr; Belas Shopping</p>
+                  <p style="font-size:0.8rem; color:var(--text-tertiary);">~15 min, 8.2 km</p>
+                </div>
+                <div style="text-align:right;">
+                  <p style="font-size:1.4rem; font-weight:800; color:var(--text-primary);">1.200 Kz</p>
+                </div>
+              </div>
+            </div>
+            <div class="feature-demo-card dark">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <div style="width:40px;height:40px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--graphite);">JM</div>
+                <div>
+                  <p style="font-weight:600;color:var(--white);">Joao Manuel</p>
+                  <p style="font-size:0.8rem;">4.9 &#9733; &middot; 230 corridas &middot; Favorito</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como Funciona -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Como Funciona</span>
+        <h2>Simples. Rapido. Justo.</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h4>Descarrega a app</h4>
+          <p>Disponivel para Android. Crias conta com o teu numero angolano.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h4>Escolhe o destino</h4>
+          <p>Escreve para onde vais e ve o preco estimado antes de pedir.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h4>Pede a corrida</h4>
+          <p>Um motorista proximo aceita. Acompanha em tempo real no mapa.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h4>Paga e avalia</h4>
+          <p>Pagamento via Multicaixa Express. Avalia o motorista no final.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Noticias -->
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Noticias</span>
+        <h2>Novidades do KambaDrive</h2>
+      </div>
+      <div class="news-grid home-news">
+        <article class="news-card">
+          <div class="news-card-thumb">
+            <div class="news-thumb-placeholder th-launch">&#128663;</div>
+          </div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="news-date">Marco 2026</span>
+              <span class="news-tag">Lancamento</span>
+            </div>
+            <h3>KambaDrive arranca piloto em Luanda</h3>
+            <p>A fase piloto comeca com os primeiros 15 motoristas em Talatona, Belas, Viana e Maianga. Zero comissao desde o primeiro dia.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="news-card-thumb">
+            <div class="news-thumb-placeholder th-pricing">&#128178;</div>
+          </div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="news-date">Fevereiro 2026</span>
+              <span class="news-tag">Produto</span>
+            </div>
+            <h3>Modelo de precos inteligente</h3>
+            <p>Motoristas definem tarifa minima e preco por km dentro de limites justos. O sistema calcula o valor final automaticamente.</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="news-card-thumb">
+            <div class="news-thumb-placeholder th-support">&#128172;</div>
+          </div>
+          <div class="news-card-content">
+            <div class="news-card-meta">
+              <span class="news-date">Fevereiro 2026</span>
+              <span class="news-tag">Plataforma</span>
+            </div>
+            <h3>Sistema de suporte integrado</h3>
+            <p>Chat em tempo real na app, equipa de suporte em Luanda, acompanhamento de cada pedido em portugues.</p>
+          </div>
+        </article>
+      </div>
+      <div style="text-align:center; margin-top:32px;">
+        <a href="pages/noticias.html" class="btn btn-outline">Ver todas as noticias</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pre-Registo CTA -->
+  <section class="cta-section" id="pre-registo">
+    <div class="container">
+      <h2>Faz parte do futuro da mobilidade em Luanda</h2>
+      <p>Deixa o teu numero e seras dos primeiros a usar o KambaDrive quando lancarmos na tua zona.</p>
+      <form class="preregister-form">
+        <input type="tel" name="phone" placeholder="O teu numero (ex: 923 456 789)" required>
+        <button type="submit" class="btn btn-gold">Pre-Registar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-icon">K</span>
+            Kamba<span class="text-gold">Drive</span>
+          </a>
+          <p>Mobilidade justa para Luanda. Motoristas ganham mais, passageiros pagam menos.</p>
+        </div>
+        <div>
+          <h4>Plataforma</h4>
+          <ul class="footer-links">
+            <li><a href="pages/motoristas.html">Motoristas</a></li>
+            <li><a href="pages/passageiros.html">Passageiros</a></li>
+            <li><a href="#pre-registo">Pre-Registo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Empresa</h4>
+          <ul class="footer-links">
+            <li><a href="pages/sobre.html">Sobre Nos</a></li>
+            <li><a href="pages/noticias.html">Noticias</a></li>
+            <li><a href="pages/faq.html">FAQ</a></li>
+            <li><a href="pages/contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul class="footer-links">
+            <li><a href="#">Termos de Servico</a></li>
+            <li><a href="#">Politica de Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 KambaDrive. Todos os direitos reservados.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">in</a>
+          <a href="#" aria-label="WhatsApp">wa</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
