@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, observerOptions);
 
-  document.querySelectorAll('.mission-card, .step-card, .testimonial-card, .pricing-card, .feature-row, .value-card, .timeline-item, .faq-item').forEach(el => {
+  document.querySelectorAll('.mission-card, .step-card, .testimonial-card, .pricing-card, .feature-row, .value-card, .timeline-item, .faq-item, .stat-card, .referral-step, .team-card, .featured-profile, .download-card, .news-card').forEach(el => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(20px)';
     el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
@@ -91,6 +91,44 @@ document.addEventListener('DOMContentLoaded', () => {
   const style = document.createElement('style');
   style.textContent = '.revealed { opacity: 1 !important; transform: translateY(0) !important; }';
   document.head.appendChild(style);
+
+  // --- Earnings Calculator ---
+  const calcRides = document.getElementById('calc-rides');
+  const calcAvg = document.getElementById('calc-avg');
+  const calcDays = document.getElementById('calc-days');
+
+  function formatKz(n) {
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  function updateCalc() {
+    if (!calcRides || !calcAvg || !calcDays) return;
+
+    const rides = parseInt(calcRides.value);
+    const avg = parseInt(calcAvg.value);
+    const days = parseInt(calcDays.value);
+
+    document.getElementById('calc-rides-val').textContent = rides;
+    document.getElementById('calc-avg-val').textContent = formatKz(avg) + ' Kz';
+    document.getElementById('calc-days-val').textContent = days;
+
+    const weeklyGross = rides * avg * days;
+    const tradComm = Math.round(weeklyGross * 0.25);
+    const tradNet = weeklyGross - tradComm;
+    const kambaNet = weeklyGross - 10000;
+
+    document.getElementById('calc-trad-week').textContent = formatKz(tradNet) + ' Kz/semana';
+    document.getElementById('calc-trad-lost').textContent = formatKz(tradComm) + ' Kz';
+    document.getElementById('calc-kamba-week').textContent = formatKz(kambaNet) + ' Kz/semana';
+    document.getElementById('calc-saving').textContent = formatKz(kambaNet - tradNet) + ' Kz/semana';
+  }
+
+  if (calcRides) {
+    calcRides.addEventListener('input', updateCalc);
+    calcAvg.addEventListener('input', updateCalc);
+    calcDays.addEventListener('input', updateCalc);
+    updateCalc();
+  }
 
   // --- Pre-register form ---
   const form = document.querySelector('.preregister-form');

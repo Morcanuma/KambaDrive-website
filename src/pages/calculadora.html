@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculadora de ganhos KambaDrive — descobre quanto mais ganhas sem comissao.">
+  <title>Calculadora de Ganhos — KambaDrive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* --- Calculator Page Specific --- */
+    .calc-page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .calc-intro {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      text-align: justify;
+      margin-bottom: 32px;
+    }
+
+    /* Zone selector */
+    .calc-zone-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .calc-zone-row label {
+      font-size: 1rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .zone-select {
+      padding: 10px 16px;
+      border: 1px solid var(--surface-variant);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-family: inherit;
+      background: var(--white);
+      color: var(--text-primary);
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      min-width: 200px;
+    }
+
+    .zone-select:focus {
+      border-color: var(--gold);
+      outline: none;
+    }
+
+    /* Slider row */
+    .calc-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .calc-slider-row label {
+      font-size: 1rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .calc-slider-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .calc-slider-bubble {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .calc-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 4px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .calc-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      background: var(--gold);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .calc-range::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      background: var(--gold);
+      border-radius: 50%;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Comparison table */
+    .comp-table {
+      width: 100%;
+      margin: 32px 0;
+      border-collapse: collapse;
+    }
+
+    .comp-table-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .comp-header-left {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      text-decoration: underline;
+    }
+
+    .comp-header-vs {
+      font-size: 0.85rem;
+      color: var(--text-tertiary);
+      align-self: center;
+    }
+
+    .comp-header-right {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    .comp-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      padding: 10px 0;
+      border-top: 2px solid var(--gold);
+      align-items: center;
+      text-align: center;
+    }
+
+    .comp-row:last-child {
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .comp-val {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .comp-val-big {
+      font-weight: 800;
+      font-size: 1.3rem;
+    }
+
+    .comp-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .comp-red { color: var(--error); }
+    .comp-green { color: var(--success); }
+    .comp-gold { color: var(--gold-dark); }
+
+    /* Summary */
+    .calc-summary {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      margin: 24px 0;
+    }
+
+    .calc-summary .amount {
+      font-weight: 800;
+      color: var(--gold-dark);
+    }
+
+    /* Disclaimer */
+    .calc-disclaimer {
+      font-size: 0.85rem;
+      color: var(--text-tertiary);
+      line-height: 1.6;
+      margin-top: 32px;
+      text-align: justify;
+    }
+
+    .calc-disclaimer strong {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 600px) {
+      .calc-zone-row { flex-direction: column; align-items: flex-start; }
+      .calc-slider-row { flex-direction: column; align-items: flex-start; }
+      .comp-table-header, .comp-row { font-size: 0.85rem; }
+      .comp-val-big { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="../index.html" class="logo">
+        <span class="logo-icon">K</span>
+        Kamba<span class="text-gold">Drive</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">Inicio</a>
+        <a href="motoristas.html" class="active">Motoristas</a>
+        <a href="passageiros.html">Passageiros</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="noticias.html">Noticias</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="../index.html#pre-registo" class="btn btn-gold btn-sm nav-cta">Pre-Registo</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Calculator -->
+  <section class="section" style="padding-top:120px;">
+    <div class="calc-page">
+
+      <p class="calc-intro">Actualmente a conduzir com apps com comissao? Ve quanto mais estarias a ganhar a conduzir por conta propria com o KambaDrive.</p>
+
+      <!-- Zone selector -->
+      <div class="calc-zone-row">
+        <label>A conduzir em</label>
+        <select class="zone-select" id="calc-zone">
+          <option value="talatona">Talatona</option>
+          <option value="belas">Belas</option>
+          <option value="viana">Viana</option>
+          <option value="maianga">Maianga</option>
+          <option value="outro">Outra zona</option>
+        </select>
+      </div>
+
+      <!-- Slider -->
+      <div class="calc-slider-row">
+        <label>A ganhar</label>
+        <div class="calc-slider-container">
+          <div class="calc-slider-bubble" id="c-bubble">150.000 Kz/mes com apps tradicionais</div>
+          <input type="range" class="calc-range" id="c-range" min="30000" max="2000000" step="5000" value="150000">
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div style="margin-top:32px;">
+        <div class="comp-table-header">
+          <div class="comp-header-left">Conduzir por<br>conta propria</div>
+          <div class="comp-header-vs">vs.</div>
+          <div class="comp-header-right">Conduzir com<br>app tradicional</div>
+        </div>
+
+        <div class="comp-row">
+          <div class="comp-val" id="c-rp1">250.000 Kz</div>
+          <div class="comp-label">Passageiros pagaram</div>
+          <div class="comp-val" id="c-rp2">250.000 Kz</div>
+        </div>
+
+        <div class="comp-row">
+          <div></div>
+          <div class="comp-label">App tradicional ficou com</div>
+          <div class="comp-val comp-red" id="c-took">-62.500 Kz</div>
+        </div>
+
+        <div class="comp-row">
+          <div class="comp-val comp-red" id="c-sub">-43.333 Kz*</div>
+          <div class="comp-label">Assinatura KambaDrive</div>
+          <div></div>
+        </div>
+
+        <div class="comp-row">
+          <div class="comp-val-big comp-gold" id="c-make-kamba">206.667 Kz</div>
+          <div class="comp-label">Tu ganhas</div>
+          <div class="comp-val-big" id="c-make-trad">150.000 Kz</div>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <p class="calc-summary">
+        Ganha <span class="amount" id="c-diff">56.667 Kz</span> <span class="amount">a mais</span> por mes a conduzir por conta propria com o <span class="amount">KambaDrive</span>.
+      </p>
+
+      <!-- CTA -->
+      <div style="text-align:center; margin: 32px 0;">
+        <a href="../index.html#pre-registo" class="btn btn-pill btn-gold btn-lg">Descarregar App Motorista</a>
+      </div>
+
+      <!-- Disclaimer -->
+      <p class="calc-disclaimer">
+        * Todos os novos motoristas recebem um <strong>PERIODO DE TESTE GRATUITO</strong>, o que significa que durante o primeiro periodo a tua assinatura e de <strong>0 Kz</strong>. A calculadora assume a assinatura mensal de 30.000 Kz (equivalente a ~43.333 Kz/mes quando comparado com o plano semanal). Os valores reais podem variar conforme a tarifa definida pelo motorista, numero de corridas e distancias. O pagamento do passageiro vai directamente para o motorista via Multicaixa Express — sem intermediarios. Visita a nossa <a href="faq.html" style="color:var(--gold-dark);">FAQ</a> para mais informacoes sobre precos.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">
+            <span class="logo-icon">K</span>
+            Kamba<span class="text-gold">Drive</span>
+          </a>
+          <p>Mobilidade justa para Luanda. Motoristas ganham mais, passageiros pagam menos.</p>
+        </div>
+        <div>
+          <h4>Plataforma</h4>
+          <ul class="footer-links">
+            <li><a href="motoristas.html">Motoristas</a></li>
+            <li><a href="passageiros.html">Passageiros</a></li>
+            <li><a href="../index.html#pre-registo">Pre-Registo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Empresa</h4>
+          <ul class="footer-links">
+            <li><a href="sobre.html">Sobre Nos</a></li>
+            <li><a href="noticias.html">Noticias</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul class="footer-links">
+            <li><a href="#">Termos de Servico</a></li>
+            <li><a href="#">Politica de Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 KambaDrive. Todos os direitos reservados.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">in</a>
+          <a href="#" aria-label="WhatsApp">wa</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    (function() {
+      const range = document.getElementById('c-range');
+      const bubble = document.getElementById('c-bubble');
+      const rp1 = document.getElementById('c-rp1');
+      const rp2 = document.getElementById('c-rp2');
+      const took = document.getElementById('c-took');
+      const sub = document.getElementById('c-sub');
+      const makeKamba = document.getElementById('c-make-kamba');
+      const makeTrad = document.getElementById('c-make-trad');
+      const diff = document.getElementById('c-diff');
+
+      function fmt(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' Kz';
+      }
+
+      function update() {
+        const tradEarnings = parseInt(range.value);
+        // Traditional apps take ~25% commission, so rider paid = earnings / 0.75
+        const riderPaid = Math.round(tradEarnings / 0.75);
+        const commTook = riderPaid - tradEarnings;
+        // KambaDrive: monthly sub = 30,000 Kz
+        const kambaSub = 30000;
+        const kambaEarnings = riderPaid - kambaSub;
+        const difference = kambaEarnings - tradEarnings;
+
+        bubble.textContent = fmt(tradEarnings) + '/mes com apps tradicionais';
+        rp1.textContent = fmt(riderPaid);
+        rp2.textContent = fmt(riderPaid);
+        took.textContent = '-' + fmt(commTook);
+        sub.textContent = '-' + fmt(kambaSub) + '*';
+        makeKamba.textContent = fmt(kambaEarnings);
+        makeTrad.textContent = fmt(tradEarnings);
+        diff.textContent = fmt(difference);
+      }
+
+      range.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

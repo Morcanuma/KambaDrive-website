@@ -3,12 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sobre o KambaDrive — a nossa visao, missao e porque estamos a construir mobilidade justa para Angola.">
+  <meta name="description" content="Sobre o KambaDrive — a nossa missao, equipa e porque estamos a construir mobilidade justa para Angola.">
   <title>Sobre Nos — KambaDrive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 40px;
+      border-bottom: 2px solid var(--surface-variant);
+    }
+    .tab-btn {
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 700;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active {
+      color: var(--gold-dark);
+      border-bottom-color: var(--gold);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Team card with bio expand */
+    .team-card-about {
+      text-align: center;
+      padding: 28px 20px;
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--surface-variant);
+      transition: all 0.3s ease;
+    }
+    .team-card-about:hover {
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      transform: translateY(-4px);
+    }
+    .team-avatar-lg {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--graphite);
+    }
+    .team-card-about h4 { margin-bottom: 4px; }
+    .team-card-about .role {
+      font-size: 0.85rem;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .team-card-about .bio {
+      font-size: 0.85rem;
+      color: var(--text-tertiary);
+      line-height: 1.5;
+    }
+    .team-grid-about {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    @media (max-width: 768px) {
+      .team-grid-about { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
+      .tabs { flex-wrap: wrap; }
+      .tab-btn { flex: 1; text-align: center; padding: 12px 16px; font-size: 0.9rem; }
+    }
+  </style>
 </head>
 <body>
 
@@ -35,130 +112,119 @@
     </div>
   </header>
 
-  <!-- Page Header -->
-  <section class="page-header">
+  <!-- 1. Missao — como Empower "Our Mission" (texto centrado, sem header escuro) -->
+  <section class="section" style="padding-top:120px;">
     <div class="container">
-      <span class="section-label">Sobre Nos</span>
-      <h1>A mobilidade que Luanda merece</h1>
-      <p>Nascemos da frustracao com apps que cobram comissoes altas e nao respeitam motoristas. Decidimos construir algo melhor.</p>
-    </div>
-  </section>
-
-  <!-- Visao -->
-  <section class="section">
-    <div class="container">
-      <div class="feature-row">
-        <div class="feature-content">
-          <span class="section-label">A Nossa Visao</span>
-          <h2>Mobilidade sem intermediarios</h2>
-          <p>Nas apps tradicionais, um algoritmo decide quanto o motorista ganha e quanto o passageiro paga. Nos acreditamos que esse poder deve estar nas maos de quem realmente faz o servico.</p>
-          <p style="margin-top:12px;">O KambaDrive e um modelo SaaS — o motorista paga uma assinatura fixa e fica com 100% de cada corrida. Sem comissoes. Sem algoritmos de precos dinamicos. Sem surpresas.</p>
-        </div>
-        <div class="feature-visual">
-          <div class="feature-card-stack">
-            <div class="feature-demo-card dark" style="text-align:center;">
-              <p style="color:var(--gold);font-weight:700;font-size:3rem;margin-bottom:8px;">0%</p>
-              <p style="font-weight:600;color:var(--white);">Comissao. Sempre.</p>
-              <p style="font-size:0.85rem;margin-top:8px;">O motorista fica com tudo.</p>
-            </div>
-          </div>
-        </div>
+      <div style="max-width:800px; margin:0 auto;">
+        <h1 class="hero-title-accent" style="margin-bottom:28px;">A Nossa Missao</h1>
+        <p style="font-size:1.1rem; line-height:1.8; margin-bottom:16px;">O KambaDrive procura revolucionar a mobilidade em Luanda, permitindo que os motoristas definam as suas proprias tarifas, fiquem com 100% do valor de cada corrida, e capacitando os passageiros a escolher motoristas de confianca para viagens mais seguras e acessiveis.</p>
+        <p style="font-size:1.1rem; line-height:1.8; margin-bottom:16px;">A plataforma posiciona-se como uma ferramenta tecnologica ao servico de quem conduz e de quem viaja — nao como um intermediario que cobra comissoes. O motorista paga uma assinatura fixa e previsivel, e tudo o que o passageiro paga vai directamente para quem faz o servico.</p>
+        <p style="font-size:1.1rem; line-height:1.8;">No KambaDrive, acreditamos que a mobilidade em Luanda pode ser mais justa, mais segura e mais acessivel. Comecamos com 15 motoristas em Talatona, Belas, Viana e Maianga — mas a visao e transformar o transporte em toda Angola. <strong style="color:var(--gold-dark);">JUNTOS PODEMOS TRANSFORMAR!</strong></p>
       </div>
     </div>
   </section>
 
-  <!-- Valores -->
+  <!-- 2. Equipa & Conselheiros — com tabs como Empower -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="equipa">Equipa KambaDrive</button>
+        <button class="tab-btn" data-tab="conselheiros">Conselheiros</button>
+      </div>
+
+      <!-- Tab: Equipa -->
+      <div class="tab-content active" id="tab-equipa">
+        <div class="team-grid-about">
+          <div class="team-card-about">
+            <div class="team-avatar-lg">DS</div>
+            <h4>Daniel Silva</h4>
+            <div class="role">Fundador &amp; CEO</div>
+            <p class="bio">Lider de produto e visao estrategica. Experiencia em startups tecnologicas e apaixonado por resolver problemas reais de mobilidade urbana em Angola.</p>
+          </div>
+          <div class="team-card-about">
+            <div class="team-avatar-lg">RM</div>
+            <h4>Ricardo Mendes</h4>
+            <div class="role">VP Engenharia</div>
+            <p class="bio">Responsavel pela arquitectura tecnica, desenvolvimento mobile e infraestrutura cloud. Mais de 8 anos de experiencia em desenvolvimento de software.</p>
+          </div>
+          <div class="team-card-about">
+            <div class="team-avatar-lg">TN</div>
+            <h4>Teresa Nunes</h4>
+            <div class="role">VP Experiencia do Cliente</div>
+            <p class="bio">Lidera as operacoes de suporte em Luanda. Garante que motoristas e passageiros tenham a melhor experiencia possivel na plataforma.</p>
+          </div>
+          <div class="team-card-about">
+            <div class="team-avatar-lg">JC</div>
+            <h4>Joao Carlos</h4>
+            <div class="role">Parcerias &amp; Crescimento</div>
+            <p class="bio">Desenvolve relacoes com parceiros estrategicos e lidera a expansao para novas zonas de Luanda e futuras cidades angolanas.</p>
+          </div>
+          <div class="team-card-about">
+            <div class="team-avatar-lg">AF</div>
+            <h4>Ana Ferreira</h4>
+            <div class="role">Design &amp; UX</div>
+            <p class="bio">Cria experiencias intuitivas e acessiveis para motoristas e passageiros. Foco em design mobile-first para o contexto angolano.</p>
+          </div>
+          <div class="team-card-about">
+            <div class="team-avatar-lg">MC</div>
+            <h4>Manuel Costa</h4>
+            <div class="role">VP Financas</div>
+            <p class="bio">Gere as financas e garante a sustentabilidade do modelo SaaS. Experiencia em banca e gestao financeira em mercados emergentes.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Conselheiros -->
+      <div class="tab-content" id="tab-conselheiros">
+        <div class="team-grid-about">
+          <div class="team-card-about">
+            <div class="team-avatar-lg">PL</div>
+            <h4>Paulo Lourenco</h4>
+            <div class="role">Conselheiro Estrategico</div>
+            <p class="bio">Mais de 20 anos de experiencia em telecomunicacoes e tecnologia em Angola. Ajuda a orientar a estrategia de crescimento e relacoes institucionais.</p>
+          </div>
+          <div class="team-card-about">
+            <div class="team-avatar-lg">IM</div>
+            <h4>Isabel Martins</h4>
+            <div class="role">Conselheira Juridica</div>
+            <p class="bio">Especialista em regulamentacao de transportes e tecnologia em Angola. Garante conformidade legal e proteccao de dados.</p>
+          </div>
+          <div class="team-card-about">
+            <div class="team-avatar-lg">CB</div>
+            <h4>Carlos Baptista</h4>
+            <div class="role">Conselheiro Financeiro</div>
+            <p class="bio">Investidor e gestor de patrimonio com experiencia em startups africanas. Orienta a estrategia de investimento e sustentabilidade financeira.</p>
+          </div>
+          <div class="team-card-about">
+            <div class="team-avatar-lg">FN</div>
+            <h4>Filomena Nascimento</h4>
+            <div class="role">Conselheira de Operacoes</div>
+            <p class="bio">Ex-directora de operacoes em empresas de logistica angolanas. Traz experiencia em escalar operacoes de transporte em Luanda.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. QR Codes Download — como Empower -->
   <section class="section section-surface">
     <div class="container">
-      <div class="section-header">
-        <span class="section-label">Os Nossos Valores</span>
-        <h2>O que nos guia</h2>
-      </div>
-      <div class="values-grid">
-        <div class="value-card">
-          <div class="value-icon">&#9878;</div>
-          <div>
-            <h4>Justica</h4>
-            <p>Quem trabalha deve ficar com o fruto do seu trabalho. Zero comissao e a nossa promessa fundamental.</p>
-          </div>
+      <div class="download-grid" style="max-width:700px; margin:0 auto;">
+        <div class="qr-section-card">
+          <h3>Futuro motorista</h3>
+          <p>Aponta a camera do teu telefone para o QR code para comecar a conduzir com o KambaDrive.</p>
+          <img src="https://driveempower.com/wp-content/uploads/2021/01/Empower_Driver_QR2.svg" alt="QR Code Motorista" class="qr-img">
+          <p class="hero-img-note">QR temporario — substituir por QR do KambaDrive</p>
         </div>
-        <div class="value-card">
-          <div class="value-icon">&#128161;</div>
-          <div>
-            <h4>Transparencia</h4>
-            <p>Sem taxas escondidas, sem precos dinamicos obscuros. O que ves e o que pagas.</p>
-          </div>
+        <div class="qr-section-card">
+          <h3>Futuro passageiro</h3>
+          <p>Aponta a camera do teu telefone para o QR code para comecar a viajar com o KambaDrive.</p>
+          <img src="https://driveempower.com/wp-content/uploads/2021/01/Empower_Rider_QR_2.svg" alt="QR Code Passageiro" class="qr-img">
+          <p class="hero-img-note">QR temporario — substituir por QR do KambaDrive</p>
         </div>
-        <div class="value-card">
-          <div class="value-icon">&#127468;&#127462;</div>
-          <div>
-            <h4>Local primeiro</h4>
-            <p>Construido para Angola, com pagamento angolano, suporte em portugues e entendimento da realidade local.</p>
-          </div>
-        </div>
-        <div class="value-card">
-          <div class="value-icon">&#128274;</div>
-          <div>
-            <h4>Seguranca</h4>
-            <p>Verificacao de motoristas, botao SOS, rastreamento em tempo real. A confianca e construida com acoes.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Porque Angola -->
-  <section class="section">
-    <div class="container">
-      <div class="feature-row reverse">
-        <div class="feature-content">
-          <span class="section-label">Porque Angola</span>
-          <h2>Luanda e so o inicio</h2>
-          <p>Luanda e uma cidade de 9 milhoes de pessoas com uma necessidade enorme de mobilidade acessivel e fiavel. O transporte publico e limitado e as opcoes existentes sao caras.</p>
-          <p style="margin-top:12px;">Comecamos em Luanda porque acreditamos que o impacto aqui sera imediato e tangivel. Mas a visao e maior — queremos estar em todas as cidades angolanas onde a mobilidade e um desafio.</p>
-        </div>
-        <div class="feature-visual">
-          <div class="feature-card-stack">
-            <div class="feature-demo-card">
-              <h4>Roadmap</h4>
-              <div style="margin-top:16px;">
-                <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
-                  <div style="width:32px;height:32px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.8rem;color:var(--graphite);">1</div>
-                  <div>
-                    <p style="font-weight:600;color:var(--text-primary);font-size:0.9rem;">Luanda — Piloto</p>
-                    <p style="font-size:0.8rem;">Em curso</p>
-                  </div>
-                </div>
-                <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
-                  <div style="width:32px;height:32px;background:var(--surface-variant);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.8rem;color:var(--text-tertiary);">2</div>
-                  <div>
-                    <p style="font-weight:600;color:var(--text-primary);font-size:0.9rem;">Luanda — Lancamento completo</p>
-                    <p style="font-size:0.8rem;">Em breve</p>
-                  </div>
-                </div>
-                <div style="display:flex;gap:12px;align-items:center;">
-                  <div style="width:32px;height:32px;background:var(--surface-variant);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.8rem;color:var(--text-tertiary);">3</div>
-                  <div>
-                    <p style="font-weight:600;color:var(--text-primary);font-size:0.9rem;">Outras cidades angolanas</p>
-                    <p style="font-size:0.8rem;">Futuro</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta-section">
-    <div class="container">
-      <h2>Junta-te a nos</h2>
-      <p>Se partilhas a nossa visao de mobilidade justa, faz parte do KambaDrive desde o inicio.</p>
-      <div class="cta-buttons">
-        <a href="../index.html#pre-registo" class="btn btn-gold btn-lg">Fazer Pre-Registo</a>
-        <a href="contacto.html" class="btn btn-white btn-lg">Falar Connosco</a>
       </div>
     </div>
   </section>
@@ -211,5 +277,16 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <script>
+    // Tabs functionality
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
 </body>
 </html>
