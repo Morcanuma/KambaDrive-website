@@ -184,10 +184,11 @@ p {
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: var(--graphite);
+}
+
+.logo img {
+  height: 100px;
+  width: auto;
 }
 
 .logo-icon {
@@ -411,6 +412,13 @@ p {
   color: var(--gold-dark);
   margin-bottom: 28px;
   line-height: 1.15;
+}
+
+.hero-highlight {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
 }
 
 .hero-empower-content p {
