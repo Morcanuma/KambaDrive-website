@@ -2037,7 +2037,114 @@ p {
   .calc-results { grid-template-columns: 1fr; }
 }
 
-/* --- Differentiator Blocks (What Makes Different) --- */
+/* --- Differentiator Section (Empower-style) --- */
+.section-diff {
+  background: var(--surface, #f8f8f4);
+}
+
+.diff-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+  max-width: 900px;
+  margin: 0 auto 48px;
+}
+
+.diff-stat {
+  flex-shrink: 0;
+  text-align: center;
+  min-width: 180px;
+}
+
+.diff-stat-number {
+  display: block;
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold-dark, #c5981b);
+  letter-spacing: -2px;
+}
+
+.diff-stat-label {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text, #1a1a1a);
+  margin-top: 8px;
+}
+
+.diff-description p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-muted, #555);
+  margin-bottom: 12px;
+}
+
+.diff-standouts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.diff-standout {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.diff-standout-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background: var(--gold-dark, #c5981b);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.diff-standout-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.diff-standout-content h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text, #1a1a1a);
+  margin-bottom: 6px;
+}
+
+.diff-standout-content p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted, #555);
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .diff-hero {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+  .diff-stat { min-width: auto; }
+  .diff-stat-number { font-size: 4rem; }
+  .diff-standouts {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* --- Legacy diff-block (keep for other pages) --- */
 .diff-content {
   max-width: 800px;
   margin: 0 auto;
