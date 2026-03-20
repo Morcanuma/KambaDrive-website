@@ -37,43 +37,79 @@
     .tab-content { display: none; }
     .tab-content.active { display: block; }
 
-    /* Team card with bio expand */
+    /* Team card — Empower style */
     .team-card-about {
-      text-align: center;
-      padding: 28px 20px;
+      text-align: left;
+      padding: 0;
       background: var(--white);
       border-radius: var(--radius);
       border: 1px solid var(--surface-variant);
-      transítion: all 0.3s ease;
+      transition: all 0.3s ease;
+      overflow: hidden;
     }
     .team-card-about:hover {
-      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
       transform: translateY(-4px);
     }
+    .team-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
     .team-avatar-lg {
-      width: 100px;
-      height: 100px;
+      width: 100%;
+      aspect-ratio: 3/4;
       background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      border-radius: 50%;
-      margin: 0 auto 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.4rem;
+      font-size: 3rem;
       font-weight: 800;
       color: var(--graphite);
+      overflow: hidden;
     }
-    .team-card-about h4 { margin-bottom: 4px; }
+    .team-card-about .card-body {
+      padding: 20px;
+    }
+    .team-card-about h4 {
+      margin-bottom: 2px;
+      font-size: 1.2rem;
+    }
     .team-card-about .role {
       font-size: 0.85rem;
-      color: var(--gold-dark);
+      color: var(--text-secondary);
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
     .team-card-about .bio {
       font-size: 0.85rem;
       color: var(--text-tertiary);
-      line-height: 1.5;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .team-card-about .social-row {
+      display: flex;
+      gap: 8px;
+    }
+    .team-card-about .social-row a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--surface-variant);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .team-card-about .social-row a:hover {
+      background: var(--gold-light);
+      color: var(--graphite);
     }
     .team-grid-about {
       display: grid;
@@ -81,7 +117,7 @@
       gap: 28px;
     }
     @media (max-width: 768px) {
-      .team-grid-about { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
+      .team-grid-about { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
       .tabs { flex-wrap: wrap; }
       .tab-btn { flex: 1; text-align: center; padding: 12px 16px; font-size: 0.9rem; }
     }
@@ -133,75 +169,17 @@
         <button class="tab-btn" data-tab="conselheiros">Conselheiros</button>
       </div>
 
-      <!-- Tab: Equipa -->
+      <!-- Tab: Equipa (carregado dinamicamente do Firestore) -->
       <div class="tab-content active" id="tab-equipa">
-        <div class="team-grid-about">
-          <div class="team-card-about">
-            <div class="team-avatar-lg">DS</div>
-            <h4>Daniel Silva</h4>
-            <div class="role">Fundador &amp; CEO</div>
-            <p class="bio">Líder de produto e visão estratégica. Experiência em startups tecnológicas e apaixonado por resolver problemas reais de mobilidade urbana em Angola.</p>
-          </div>
-          <div class="team-card-about">
-            <div class="team-avatar-lg">RM</div>
-            <h4>Ricardo Mendes</h4>
-            <div class="role">VP Engenharia</div>
-            <p class="bio">Responsável pela arquitectura técnica, desenvolvimento mobile e infraestrutura cloud. Mais de 8 anos de experiência em desenvolvimento de software.</p>
-          </div>
-          <div class="team-card-about">
-            <div class="team-avatar-lg">TN</div>
-            <h4>Teresa Nunes</h4>
-            <div class="role">VP Experiência do Cliente</div>
-            <p class="bio">Lidera as operações de suporte em Luanda. Garante que motoristas e passageiros tenham a melhor experiência possível na plataforma.</p>
-          </div>
-          <div class="team-card-about">
-            <div class="team-avatar-lg">JC</div>
-            <h4>João Carlos</h4>
-            <div class="role">Parcerias &amp; Crescimento</div>
-            <p class="bio">Desenvolve relações com parceiros estratégicos e lidera a expansão para novas zonas de Luanda e futuras cidades angolanas.</p>
-          </div>
-          <div class="team-card-about">
-            <div class="team-avatar-lg">AF</div>
-            <h4>Ana Ferreira</h4>
-            <div class="role">Design &amp; UX</div>
-            <p class="bio">Cria experiências intuitivas e acessíveis para motoristas e passageiros. Foco em design mobile-first para o contexto angolano.</p>
-          </div>
-          <div class="team-card-about">
-            <div class="team-avatar-lg">MC</div>
-            <h4>Manuel Costa</h4>
-            <div class="role">VP Finanças</div>
-            <p class="bio">Gere as finanças e garante a sustentabilidade do modelo SaaS. Experiência em banca e gestão financeira em mercados emergentes.</p>
-          </div>
+        <div class="team-grid-about" id="grid-equipa">
+          <p id="loading-equipa" style="grid-column:1/-1; text-align:center; color:var(--text-tertiary);">A carregar equipa...</p>
         </div>
       </div>
 
-      <!-- Tab: Conselheiros -->
+      <!-- Tab: Conselheiros (carregado dinamicamente do Firestore) -->
       <div class="tab-content" id="tab-conselheiros">
-        <div class="team-grid-about">
-          <div class="team-card-about">
-            <div class="team-avatar-lg">PL</div>
-            <h4>Paulo Lourenço</h4>
-            <div class="role">Conselheiro Estratégico</div>
-            <p class="bio">Mais de 20 anos de experiência em telecomunicações e tecnologia em Angola. Ajuda a orientar a estratégia de crescimento e relações institucionais.</p>
-          </div>
-          <div class="team-card-about">
-            <div class="team-avatar-lg">IM</div>
-            <h4>Isabel Martins</h4>
-            <div class="role">Conselheira Jurídica</div>
-            <p class="bio">Especialista em regulamentação de transportes e tecnologia em Angola. Garante conformidade legal e proteção de dados.</p>
-          </div>
-          <div class="team-card-about">
-            <div class="team-avatar-lg">CB</div>
-            <h4>Carlos Baptista</h4>
-            <div class="role">Conselheiro Financeiro</div>
-            <p class="bio">Investidor e gestor de património com experiência em startups africanas. Orienta a estratégia de investimento e sustentabilidade financeira.</p>
-          </div>
-          <div class="team-card-about">
-            <div class="team-avatar-lg">FN</div>
-            <h4>Filomena Nascimento</h4>
-            <div class="role">Conselheira de Operações</div>
-            <p class="bio">Ex-diretora de operações em empresas de logística angolanas. Traz experiência em escalar operações de transporte em Luanda.</p>
-          </div>
+        <div class="team-grid-about" id="grid-conselheiros">
+          <p id="loading-conselheiros" style="grid-column:1/-1; text-align:center; color:var(--text-tertiary);">A carregar conselheiros...</p>
         </div>
       </div>
 
@@ -252,8 +230,8 @@
         <div>
           <h4>Legal</h4>
           <ul class="footer-links">
-            <li><a href="#">Termos de Serviço</a></li>
-            <li><a href="#">Política de Privacidade</a></li>
+            <li><a href="termos.html">Termos de Serviço</a></li>
+            <li><a href="privacidade.html">Política de Privacidade</a></li>
           </ul>
         </div>
       </div>
@@ -269,8 +247,18 @@
   </footer>
 
   <script src="../js/main.js"></script>
-  <script>
-    // Tabs functionality
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, query, where, orderBy } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyBofazNMi1OhVYo7VxI2X6iHH0N_j4kbOA",
+      authDomain: "kambadrive-6b313.firebaseapp.com",
+      projectId: "kambadrive-6b313",
+    });
+    const db = getFirestore(app);
+
+    // Tabs
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -279,6 +267,91 @@
         document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
       });
     });
+
+    // Google Drive URL -> direct image
+    function toDirectUrl(url) {
+      if (!url) return '';
+      const m = url.match(/drive\.google\.com\/file\/d\/([^/?]+)/);
+      if (m) return 'https://lh3.googleusercontent.com/d/' + m[1] + '=s800';
+      const m2 = url.match(/drive\.google\.com\/(?:open\?id=|uc\?.*id=)([^&]+)/);
+      if (m2) return 'https://lh3.googleusercontent.com/d/' + m2[1] + '=s800';
+      return url;
+    }
+
+    function getInitials(name) {
+      const p = name.trim().split(/\s+/);
+      return p.length >= 2 ? (p[0][0] + p[p.length-1][0]).toUpperCase() : (p[0]?.[0] ?? '?').toUpperCase();
+    }
+
+    function createCard(m) {
+      const card = document.createElement('div');
+      card.className = 'team-card-about';
+
+      const photoUrl = toDirectUrl(m.photo_url);
+      const photoHtml = photoUrl
+        ? `<div class="team-avatar-lg"><img src="${photoUrl}" alt="${m.name}" class="team-photo" referrerpolicy="no-referrer" crossorigin="anonymous" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none;align-items:center;justify-content:center;width:100%;height:100%">${getInitials(m.name)}</span></div>`
+        : `<div class="team-avatar-lg">${getInitials(m.name)}</div>`;
+
+      let socialHtml = '';
+      const sl = m.social_links || {};
+      const links = [];
+      if (sl.linkedin) links.push(`<a href="${sl.linkedin}" target="_blank" rel="noreferrer">in</a>`);
+      if (sl.instagram) links.push(`<a href="${sl.instagram}" target="_blank" rel="noreferrer">ig</a>`);
+      if (sl.facebook) links.push(`<a href="${sl.facebook}" target="_blank" rel="noreferrer">fb</a>`);
+      if (sl.whatsapp) links.push(`<a href="${sl.whatsapp}" target="_blank" rel="noreferrer">wa</a>`);
+      if (links.length) socialHtml = `<div class="social-row">${links.join('')}</div>`;
+
+      card.innerHTML = `
+        ${photoHtml}
+        <div class="card-body">
+          <h4>${m.name}</h4>
+          <div class="role">${m.role}</div>
+          <p class="bio">${m.bio || ''}</p>
+          ${socialHtml}
+        </div>
+      `;
+      return card;
+    }
+
+    // Load team from Firestore
+    async function loadTeam() {
+      try {
+        const q = query(
+          collection(db, 'team_members'),
+          where('active', '==', true),
+          orderBy('order', 'asc')
+        );
+        const snap = await getDocs(q);
+        const equipaGrid = document.getElementById('grid-equipa');
+        const conselheirosGrid = document.getElementById('grid-conselheiros');
+
+        // Remove loading text
+        document.getElementById('loading-equipa')?.remove();
+        document.getElementById('loading-conselheiros')?.remove();
+
+        let equipaCount = 0, conselheirosCount = 0;
+        snap.forEach(doc => {
+          const m = doc.data();
+          const card = createCard(m);
+          if (m.section === 'conselheiros') {
+            conselheirosGrid.appendChild(card);
+            conselheirosCount++;
+          } else {
+            equipaGrid.appendChild(card);
+            equipaCount++;
+          }
+        });
+
+        if (equipaCount === 0) equipaGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-tertiary)">Equipa em breve.</p>';
+        if (conselheirosCount === 0) conselheirosGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-tertiary)">Conselheiros em breve.</p>';
+      } catch (err) {
+        console.error('Erro ao carregar equipa:', err);
+        document.getElementById('loading-equipa')?.replaceWith('Erro ao carregar.');
+        document.getElementById('loading-conselheiros')?.replaceWith('Erro ao carregar.');
+      }
+    }
+
+    loadTeam();
   </script>
 </body>
 </html>

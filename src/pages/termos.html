@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Termos de Uso do KambaDrive — passageiros e motoristas.">
+  <title>Termos de Uso — KambaDrive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .legal-content { max-width: 780px; margin: 0 auto; padding: 40px 24px 60px; line-height: 1.7; }
+    .legal-content h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; }
+    .legal-content .version { font-size: 0.85rem; color: #888; margin-bottom: 32px; }
+    .legal-tabs { display: flex; gap: 0; margin-bottom: 32px; border-bottom: 2px solid #e5e5e5; }
+    .legal-tabs a { flex: 1; text-align: center; padding: 12px; font-weight: 600; color: #888; text-decoration: none; border-bottom: 3px solid transparent; transition: all 0.2s; }
+    .legal-tabs a:hover, .legal-tabs a.active { color: #111; border-bottom-color: #111; }
+    .legal-section { display: none; }
+    .legal-section.active { display: block; }
+    .legal-section h2 { font-size: 1.15rem; font-weight: 700; margin: 28px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #eee; }
+    .legal-section h3 { font-size: 1rem; font-weight: 600; margin: 20px 0 6px; }
+    .legal-section p { margin: 0 0 12px; color: #333; }
+    .legal-section ul, .legal-section ol { margin: 0 0 12px 20px; color: #333; }
+    .legal-section li { margin-bottom: 4px; }
+    .legal-section table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.9rem; }
+    .legal-section th, .legal-section td { padding: 8px 12px; text-align: left; border: 1px solid #ddd; }
+    .legal-section th { background: #f5f5f5; font-weight: 600; }
+    .legal-section strong { font-weight: 700; }
+    .loading-msg { text-align: center; color: #aaa; padding: 60px 0; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="../index.html" class="logo">
+        <img src="../images/kambadrive_logo_preto_com_nome.png" alt="KambaDrive">
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html">Inicio</a>
+        <a href="motoristas.html">Motoristas</a>
+        <a href="passageiros.html">Passageiros</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="../index.html#pre-registo" class="btn btn-gold btn-sm nav-cta">Pre-Registo</a>
+      </nav>
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Conteudo -->
+  <main class="legal-content">
+    <h1>Termos de Uso</h1>
+    <p class="version" id="version-meta">Versao 1.0 — Abril de 2025</p>
+
+    <div class="legal-tabs">
+      <a href="#passageiros" id="tab-pass" class="active" onclick="switchTab(event,'passageiros')">Para Passageiros</a>
+      <a href="#motoristas" id="tab-driv" onclick="switchTab(event,'motoristas')">Para Motoristas</a>
+    </div>
+
+    <div id="passageiros" class="legal-section active">
+      <p class="loading-msg">A carregar termos...</p>
+    </div>
+    <div id="motoristas" class="legal-section">
+      <p class="loading-msg">A carregar termos...</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">
+            <img src="../images/kambadrive_logo_branco_com_nome.png" alt="KambaDrive">
+          </a>
+          <p>Mobilidade justa para Luanda. Motoristas ganham mais, passageiros pagam menos.</p>
+        </div>
+        <div>
+          <h4>Plataforma</h4>
+          <ul class="footer-links">
+            <li><a href="motoristas.html">Motoristas</a></li>
+            <li><a href="passageiros.html">Passageiros</a></li>
+            <li><a href="../index.html#pre-registo">Pre-Registo</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Empresa</h4>
+          <ul class="footer-links">
+            <li><a href="sobre.html">Sobre Nos</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul class="footer-links">
+            <li><a href="termos.html">Termos de Servico</a></li>
+            <li><a href="privacidade.html">Politica de Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 KambaDrive. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  function switchTab(e, id) {
+    e.preventDefault();
+    document.querySelectorAll('.legal-tabs a').forEach(function(a){a.classList.remove('active')});
+    document.querySelectorAll('.legal-section').forEach(function(s){s.classList.remove('active')});
+    e.currentTarget.classList.add('active');
+    document.getElementById(id).classList.add('active');
+  }
+  if (location.hash === '#motoristas') {
+    document.getElementById('tab-pass').classList.remove('active');
+    document.getElementById('passageiros').classList.remove('active');
+    document.getElementById('tab-driv').classList.add('active');
+    document.getElementById('motoristas').classList.add('active');
+  }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script>
+  firebase.initializeApp({ apiKey:"AIzaSyBofazNMi1OhVYo7VxI2X6iHH0N_j4kbOA", projectId:"kambadrive-6b313" });
+  var db = firebase.firestore();
+  db.doc('config/legal_content').get().then(function(snap){
+    if(!snap.exists) return;
+    var d = snap.data();
+    if(d.passenger_terms_md) document.getElementById('passageiros').innerHTML = marked.parse(d.passenger_terms_md);
+    if(d.driver_terms_md) document.getElementById('motoristas').innerHTML = marked.parse(d.driver_terms_md);
+  }).catch(function(){ document.getElementById('passageiros').innerHTML = '<p>Erro ao carregar. Tenta novamente.</p>'; });
+  db.doc('config/app_config').get().then(function(snap){
+    if(snap.exists && snap.data().terms_version)
+      document.getElementById('version-meta').textContent = 'Versao ' + snap.data().terms_version + ' — Abril de 2025';
+  }).catch(function(){});
+  </script>
+
+</body>
+</html>

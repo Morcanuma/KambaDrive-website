@@ -83,32 +83,8 @@
         <h2>Assinatura simples, ganhos máximos</h2>
         <p>Escolhe o plano que melhor se adapta a ti. Sem comissão, sem taxas escondidas.</p>
       </div>
-      <div class="pricing-grid">
-        <div class="pricing-card">
-          <h3>Semanal</h3>
-          <div class="price">10.000 Kz<span>/semana</span></div>
-          <p class="price-note">Ideal para testar ou conduzir a tempo parcial</p>
-          <ul class="pricing-features">
-            <li>0% comissão</li>
-            <li>Corridas ilimitadas</li>
-            <li>Dashboard de ganhos</li>
-            <li>Suporte por chat</li>
-          </ul>
-          <a href="../index.html#pre-registo" class="btn btn-outline" style="width:100%;">Começar</a>
-        </div>
-        <div class="pricing-card popular">
-          <h3>Mensal</h3>
-          <div class="price">30.000 Kz<span>/mes</span></div>
-          <p class="price-note">Poupas 10.000 Kz vs semanal</p>
-          <ul class="pricing-features">
-            <li>0% comissão</li>
-            <li>Corridas ilimitadas</li>
-            <li>Dashboard de ganhos</li>
-            <li>Suporte prioritário</li>
-            <li>Poupa 25% vs semanal</li>
-          </ul>
-          <a href="../index.html#pre-registo" class="btn btn-gold" style="width:100%;">Começar</a>
-        </div>
+      <div class="pricing-grid" id="pricing-grid">
+        <p id="loading-plans" style="grid-column:1/-1;text-align:center;color:var(--text-tertiary);">A carregar planos...</p>
       </div>
     </div>
   </section>
@@ -411,8 +387,8 @@
         <div>
           <h4>Legal</h4>
           <ul class="footer-links">
-            <li><a href="#">Termos de Serviço</a></li>
-            <li><a href="#">Política de Privacidade</a></li>
+            <li><a href="termos.html">Termos de Serviço</a></li>
+            <li><a href="privacidade.html">Política de Privacidade</a></li>
           </ul>
         </div>
       </div>
@@ -428,5 +404,85 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyBofazNMi1OhVYo7VxI2X6iHH0N_j4kbOA",
+      authDomain: "kambadrive-6b313.firebaseapp.com",
+      projectId: "kambadrive-6b313",
+    });
+    const db = getFirestore(app);
+
+    function formatKz(v) {
+      return v.toLocaleString('pt-AO') + ' Kz';
+    }
+
+    function durationLabel(days) {
+      if (days === 7) return '/semana';
+      if (days === 30 || days === 31) return '/mes';
+      if (days === 1) return '/dia';
+      return '/' + days + ' dias';
+    }
+
+    async function loadPlans() {
+      try {
+        const snap = await getDoc(doc(db, 'config', 'subscription_plans'));
+        const grid = document.getElementById('pricing-grid');
+        document.getElementById('loading-plans')?.remove();
+
+        if (!snap.exists()) {
+          grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-tertiary)">Planos em breve.</p>';
+          return;
+        }
+
+        const data = snap.data();
+        const plans = Object.entries(data)
+          .map(([id, val]) => ({ id, ...val }))
+          .filter(p => p.isActive !== false)
+          .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+        if (plans.length === 0) {
+          grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-tertiary)">Planos em breve.</p>';
+          return;
+        }
+
+        plans.forEach(p => {
+          const card = document.createElement('div');
+          card.className = 'pricing-card' + (p.recommended ? ' popular' : '');
+
+          const badge = p.badge ? `<span class="pricing-badge">${p.badge}</span>` : '';
+          const desc = p.description ? `<p class="price-note">${p.description}</p>` : '';
+
+          let featuresHtml = '';
+          if (p.features && p.features.length) {
+            featuresHtml = '<ul class="pricing-features">' +
+              p.features.filter(f => f.included).map(f => `<li>${f.text}</li>`).join('') +
+              '</ul>';
+          }
+
+          const btnClass = p.recommended ? 'btn btn-gold' : 'btn btn-outline';
+
+          card.innerHTML = `
+            ${badge}
+            <h3>${p.name}</h3>
+            <div class="price">${formatKz(p.price)}<span>${durationLabel(p.durationDays)}</span></div>
+            ${desc}
+            ${featuresHtml}
+            <a href="../index.html#pre-registo" class="${btnClass}" style="width:100%;">Começar</a>
+          `;
+          grid.appendChild(card);
+        });
+      } catch (err) {
+        console.error('Erro ao carregar planos:', err);
+        const grid = document.getElementById('pricing-grid');
+        document.getElementById('loading-plans')?.remove();
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-tertiary)">Erro ao carregar planos.</p>';
+      }
+    }
+
+    loadPlans();
+  </script>
 </body>
 </html>
