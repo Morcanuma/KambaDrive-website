@@ -116,70 +116,6 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.2);
     }
 
-    /* Comparison table */
-    .comp-table {
-      width: 100%;
-      margin: 32px 0;
-      border-collapse: collapse;
-    }
-
-    .comp-table-header {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 8px;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-
-    .comp-header-left {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--gold-dark);
-      text-decoration: underline;
-    }
-
-    .comp-header-vs {
-      font-size: 0.85rem;
-      color: var(--text-tertiary);
-      align-self: center;
-    }
-
-    .comp-header-right {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      text-decoration: underline;
-    }
-
-    .comp-row {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 8px;
-      padding: 10px 0;
-      border-top: 2px solid var(--gold);
-      align-items: center;
-      text-align: center;
-    }
-
-    .comp-row:last-child {
-      border-bottom: 2px solid var(--gold);
-    }
-
-    .comp-val {
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    .comp-val-big {
-      font-weight: 800;
-      font-size: 1.3rem;
-    }
-
-    .comp-label {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
     .comp-red { color: var(--error); }
     .comp-green { color: var(--success); }
     .comp-gold { color: var(--gold-dark); }
@@ -268,42 +204,28 @@
         </div>
       </div>
 
-      <!-- Comparison Table -->
-      <div style="margin-top:32px;">
-        <div class="comp-table-header">
-          <div class="comp-header-left">Conduzir por<br>conta própria</div>
-          <div class="comp-header-vs">vs.</div>
-          <div class="comp-header-right">Conduzir com<br>app tradicional</div>
-        </div>
+      <!-- KambaDrive result -->
+      <div style="margin-top:32px; text-align:center;">
+        <div style="font-size:0.9rem; color:var(--text-secondary);">Com o KambaDrive ganhas</div>
+        <div id="c-kamba-earn" style="font-size:2rem; font-weight:800; margin:4px 0;">—</div>
+        <div style="font-size:0.85rem; color:var(--success); font-weight:600;">0% comissão · assinatura de <span id="c-sub-label">30.000 Kz</span>/mês*</div>
+      </div>
 
-        <div class="comp-row">
-          <div class="comp-val" id="c-rp1">250.000 Kz</div>
-          <div class="comp-label">Passageiros pagaram</div>
-          <div class="comp-val" id="c-rp2">250.000 Kz</div>
-        </div>
+      <!-- Separator -->
+      <div style="display:flex; align-items:center; gap:12px; margin:28px 0 20px;">
+        <div style="flex:1; height:1px; background:var(--surface-variant);"></div>
+        <span style="font-size:0.85rem; color:var(--text-tertiary); font-weight:500;">Noutras plataformas?</span>
+        <div style="flex:1; height:1px; background:var(--surface-variant);"></div>
+      </div>
 
-        <div class="comp-row">
-          <div></div>
-          <div class="comp-label">App tradicional ficou com</div>
-          <div class="comp-val comp-red" id="c-took">-62.500 Kz</div>
-        </div>
-
-        <div class="comp-row">
-          <div class="comp-val comp-red" id="c-sub">-43.333 Kz*</div>
-          <div class="comp-label">Assinatura KambaDrive</div>
-          <div></div>
-        </div>
-
-        <div class="comp-row">
-          <div class="comp-val-big comp-gold" id="c-make-kamba">206.667 Kz</div>
-          <div class="comp-label">Tu ganhas</div>
-          <div class="comp-val-big" id="c-make-trad">150.000 Kz</div>
-        </div>
+      <!-- Per-competitor breakdown -->
+      <div id="c-competitors">
+        <p style="font-size:13px; color:var(--text-tertiary);">A carregar...</p>
       </div>
 
       <!-- Summary -->
       <p class="calc-summary">
-        Ganha <span class="amount" id="c-diff">56.667 Kz</span> <span class="amount">a mais</span> por mês a conduzir por conta própria com o <span class="amount">KambaDrive</span>.
+        Poupas até <span class="amount" id="c-diff">—</span> <span class="amount">por mês</span> com o <span class="amount">KambaDrive</span>.
       </p>
 
       <!-- CTA -->
@@ -313,7 +235,7 @@
 
       <!-- Disclaimer -->
       <p class="calc-disclaimer">
-        * Todos os novos motoristas recebem um <strong>PERÍODO DE TESTE GRATUITO</strong>, o que significa que durante o primeiro período a tua assinatura é de <strong>0 Kz</strong>. A calculadora assume a assinatura mensal de 30.000 Kz (equivalente a ~43.333 Kz/mes quando comparado com o plano semanal). Os valores reais podem variar conforme a tarifa definida pelo motorista, número de corridas e distâncias. O pagamento do passageiro vai directamente para o motorista via Multicaixa Express — sem intermediários. Visita a nossa <a href="faq.html" style="color:var(--gold-dark);">FAQ</a> para mais informações sobre preços.
+        * Todos os novos motoristas recebem um <strong>PERÍODO DE TESTE GRATUITO</strong>, o que significa que durante o primeiro período a tua assinatura é de <strong>0 Kz</strong>. Os valores reais podem variar conforme a tarifa definida pelo motorista, número de corridas e distâncias. O pagamento do passageiro vai directamente para o motorista via Multicaixa Express — sem intermediários. Visita a nossa <a href="faq.html" style="color:var(--gold-dark);">FAQ</a> para mais informações sobre preços.
       </p>
 
     </div>
@@ -366,45 +288,97 @@
   </footer>
 
   <script src="../js/main.js"></script>
-  <script>
-    (function() {
-      const range = document.getElementById('c-range');
-      const bubble = document.getElementById('c-bubble');
-      const rp1 = document.getElementById('c-rp1');
-      const rp2 = document.getElementById('c-rp2');
-      const took = document.getElementById('c-took');
-      const sub = document.getElementById('c-sub');
-      const makeKamba = document.getElementById('c-make-kamba');
-      const makeTrad = document.getElementById('c-make-trad');
-      const diff = document.getElementById('c-diff');
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-      function fmt(n) {
-        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' Kz';
+    const app = initializeApp({
+      apiKey: "AIzaSyBofazNMi1OhVYo7VxI2X6iHH0N_j4kbOA",
+      authDomain: "kambadrive-6b313.firebaseapp.com",
+      projectId: "kambadrive-6b313",
+    });
+    const db = getFirestore(app);
+
+    // Fallback
+    let competitors = [
+      { name: "Yango", commission: 13 },
+      { name: "Heetch", commission: 11.4 },
+      { name: "Kubinga", commission: 25 },
+    ];
+    let kambaSub = 30000;
+
+    const range = document.getElementById('c-range');
+    const bubble = document.getElementById('c-bubble');
+    const kambaEarn = document.getElementById('c-kamba-earn');
+    const subLabel = document.getElementById('c-sub-label');
+    const compDiv = document.getElementById('c-competitors');
+    const diffEl = document.getElementById('c-diff');
+
+    function fmt(n) {
+      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' Kz';
+    }
+
+    function fmtPct(n) {
+      return n === Math.round(n) ? n.toFixed(0) + '%' : n.toFixed(1) + '%';
+    }
+
+    function update() {
+      const tradEarnings = parseInt(range.value);
+      // Usar a maior comissão para calcular o rider paid (pior caso)
+      const maxComm = Math.max(...competitors.map(c => c.commission)) / 100;
+      const riderPaid = Math.round(tradEarnings / (1 - maxComm));
+      const kambaEarnings = riderPaid - kambaSub;
+
+      bubble.textContent = fmt(tradEarnings) + '/mês com apps tradicionais';
+      kambaEarn.textContent = fmt(kambaEarnings);
+      subLabel.textContent = fmt(kambaSub);
+
+      // Per-competitor rows
+      let html = '';
+      let maxSaving = 0;
+      for (const c of competitors) {
+        const commRate = c.commission / 100;
+        const compRiderPaid = Math.round(tradEarnings / (1 - commRate));
+        const cut = compRiderPaid - tradEarnings;
+        const saving = kambaEarnings - tradEarnings;
+        if (saving > maxSaving) maxSaving = saving;
+
+        html += `
+          <div style="display:flex; align-items:center; padding:12px 0; border-bottom:1px solid var(--surface-variant);">
+            <div style="flex:1;">
+              <div style="font-weight:600; font-size:0.95rem;">${c.name}</div>
+              <div style="font-size:0.8rem; color:var(--text-tertiary);">-${fmtPct(c.commission)} comissão</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:700; color:var(--text-secondary);">${fmt(tradEarnings)}</div>
+              <div style="font-size:0.8rem; color:var(--error); font-weight:500;">-${fmt(cut)}</div>
+            </div>
+          </div>`;
       }
+      compDiv.innerHTML = html;
 
-      function update() {
-        const tradEarnings = parseInt(range.value);
-        // Traditional apps take ~25% commission,  só rider paid = earnings / 0.75
-        const riderPaid = Math.round(tradEarnings / 0.75);
-        const commTook = riderPaid - tradEarnings;
-        // KambaDrive: monthly sub = 30,000 Kz
-        const kambaSub = 30000;
-        const kambaEarnings = riderPaid - kambaSub;
-        const difference = kambaEarnings - tradEarnings;
+      const bestSaving = kambaEarnings - tradEarnings;
+      diffEl.textContent = fmt(bestSaving > 0 ? bestSaving : 0);
+    }
 
-        bubble.textContent = fmt(tradEarnings) + '/mes com apps tradicionais';
-        rp1.textContent = fmt(riderPaid);
-        rp2.textContent = fmt(riderPaid);
-        took.textContent = '-' + fmt(commTook);
-        sub.textContent = '-' + fmt(kambaSub) + '*';
-        makeKamba.textContent = fmt(kambaEarnings);
-        makeTrad.textContent = fmt(tradEarnings);
-        diff.textContent = fmt(difference);
+    // Load from Firestore
+    try {
+      const snap = await getDoc(doc(db, 'config', 'competitors'));
+      if (snap.exists()) {
+        const data = snap.data();
+        if (data.competitors && data.competitors.length > 0) {
+          competitors = data.competitors.filter(c => c.name && c.commission > 0);
+        }
+        if (data.subscription_monthly > 0) {
+          kambaSub = data.subscription_monthly;
+        }
       }
+    } catch (e) {
+      console.warn('Failed to load competitors config, using defaults:', e);
+    }
 
-      range.addEventListener('input', update);
-      update();
-    })();
+    range.addEventListener('input', update);
+    update();
   </script>
 </body>
 </html>
