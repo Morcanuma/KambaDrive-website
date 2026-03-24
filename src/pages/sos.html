@@ -172,6 +172,7 @@
       <div class="route-info" id="routeInfo" style="display:none; margin-bottom:12px;">
         <div class="route-chip"><div class="dot red"></div> Rota planeada</div>
         <div class="route-chip"><div class="dot green"></div> Percurso real</div>
+        <div class="route-chip"><div class="dot" style="background:#3b82f6"></div> Passageiro</div>
       </div>
 
       <!-- Veículo -->
@@ -333,16 +334,29 @@
       // Trajectória (verde)
       let trajectoryLayer = null;
 
-      // Marker do motorista
-      const carSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-        <rect x="10" y="4" width="12" height="24" rx="4" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
-        <rect x="11.5" y="6" width="9" height="6" rx="2" fill="#4a90d9"/>
-        <rect x="11.5" y="20" width="9" height="4" rx="1.5" fill="#fff" opacity="0.6"/>
-      </svg>`;
-      const carIcon = L.divIcon({ html: carSvg, iconSize: [32, 32], iconAnchor: [16, 16], className: "" });
-      let carMarker = null;
+      // Helper: cria icone SVG de carro com rotacao
+      function makeCarIcon(rotation = 0, color = "#dc2626") {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+          <g transform="rotate(${rotation} 16 16)">
+            <rect x="10" y="4" width="12" height="24" rx="4" fill="${color}" stroke="#fff" stroke-width="1.5"/>
+            <rect x="11.5" y="6" width="9" height="6" rx="2" fill="#4a90d9"/>
+            <rect x="11.5" y="20" width="9" height="4" rx="1.5" fill="#fff" opacity="0.6"/>
+          </g>
+        </svg>`;
+        return L.divIcon({ html: svg, iconSize: [32, 32], iconAnchor: [16, 16], className: "" });
+      }
 
-      // Listener tempo real: posição do motorista
+      // Icone passageiro (azul)
+      const passengerIcon = L.divIcon({
+        html: '<div style="width:14px;height:14px;background:#3b82f6;border:2.5px solid #fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,0.3)"></div>',
+        iconSize: [14, 14], iconAnchor: [7, 7], className: ""
+      });
+
+      let carMarker = null;
+      let passengerMarker = null;
+      let lastHeading = 0;
+
+      // Listener tempo real: posicao do MOTORISTA
       const driverId = alert.driver_id;
       if (driverId) {
         onSnapshot(doc(db, "drivers", driverId), (snap) => {
@@ -352,31 +366,47 @@
           if (!loc || typeof loc.latitude !== "number") return;
 
           const pos = [loc.latitude, loc.longitude];
-          const speed = (d.speed ?? 0) * 3.6; // m/s → km/h
+          const speed = (d.speed ?? 0) * 3.6;
+          const heading = d.current_heading ?? lastHeading;
+          lastHeading = heading;
           const isMoving = speed > 3;
 
           // Status
           const statusDot = document.getElementById("statusDot");
           const statusText = document.getElementById("statusText");
           const speedBadge = document.getElementById("speedBadge");
+          statusDot.className = isMoving ? "status-dot" : "status-dot stopped";
+          statusText.textContent = isMoving ? "Em movimento" : "Parado";
+          speedBadge.textContent = isMoving ? `${Math.round(speed)} km/h` : "";
 
-          if (isMoving) {
-            statusDot.className = "status-dot";
-            statusText.textContent = "Em movimento";
-            speedBadge.textContent = `${Math.round(speed)} km/h`;
-          } else {
-            statusDot.className = "status-dot stopped";
-            statusText.textContent = "Parado";
-            speedBadge.textContent = "";
-          }
-
-          // Marker
+          // Marker motorista (com rotacao)
           if (carMarker) {
             carMarker.setLatLng(pos);
+            carMarker.setIcon(makeCarIcon(heading, "#dc2626"));
           } else {
-            carMarker = L.marker(pos, { icon: carIcon }).addTo(map);
+            carMarker = L.marker(pos, { icon: makeCarIcon(heading, "#dc2626"), zIndexOffset: 100 }).addTo(map);
+            carMarker.bindTooltip("Motorista", { direction: "top", offset: [0, -18] });
           }
           map.panTo(pos, { animate: true, duration: 1 });
+        });
+      }
+
+      // Listener tempo real: posicao do PASSAGEIRO
+      const passengerId = alert.passenger_id;
+      if (passengerId) {
+        onSnapshot(doc(db, "passengers", passengerId), (snap) => {
+          const p = snap.data();
+          if (!p) return;
+          const loc = p.current_location;
+          if (!loc || typeof loc.latitude !== "number") return;
+
+          const pos = [loc.latitude, loc.longitude];
+          if (passengerMarker) {
+            passengerMarker.setLatLng(pos);
+          } else {
+            passengerMarker = L.marker(pos, { icon: passengerIcon, zIndexOffset: 50 }).addTo(map);
+            passengerMarker.bindTooltip("Passageiro", { direction: "top", offset: [0, -10] });
+          }
         });
       }
 
@@ -419,11 +449,12 @@
             }
           }
 
-          // Fit bounds com tudo
+          // Fit bounds com tudo (motorista + passageiro + pickup + destino)
           const allPts = [];
           if (pickup) allPts.push([pickup.latitude, pickup.longitude]);
           if (dest) allPts.push([dest.latitude, dest.longitude]);
           if (carMarker) allPts.push(carMarker.getLatLng());
+          if (passengerMarker) allPts.push(passengerMarker.getLatLng());
           if (allPts.length >= 2) map.fitBounds(allPts, { padding: [40, 40] });
         });
       }
