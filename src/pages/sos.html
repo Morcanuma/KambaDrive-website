@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KambaDrive — Tracking SOS</title>
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #fff; }
+
+    .header {
+      background: #dc2626;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header svg { width: 28px; height: 28px; fill: #fff; flex-shrink: 0; }
+    .header h1 { font-size: 18px; font-weight: 700; }
+    .header .badge {
+      margin-left: auto;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    #map { width: 100%; height: 50vh; min-height: 300px; }
+
+    .info-panel { padding: 16px 20px; }
+    .section { margin-bottom: 16px; }
+    .section-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #888;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .row:last-child { margin-bottom: 0; }
+    .row .label { color: #888; font-size: 12px; min-width: 80px; }
+    .row .value { font-size: 14px; font-weight: 600; }
+    .row .value.plate {
+      background: #fff;
+      color: #000;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #1a1a1a;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .status-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 1.5s infinite;
+    }
+    .status-dot.stopped { background: #f59e0b; animation: none; }
+    .status-text { font-size: 13px; font-weight: 600; }
+    .speed-badge {
+      margin-left: auto;
+      font-size: 12px;
+      color: #888;
+    }
+
+    .selfies { display: flex; gap: 10px; }
+    .selfie-img {
+      width: 80px; height: 80px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #222;
+      border: 1px solid #333;
+    }
+    .selfie-label {
+      font-size: 10px;
+      color: #888;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .expired {
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .expired h2 { font-size: 24px; margin-bottom: 12px; }
+    .expired p { color: #888; font-size: 14px; }
+
+    .loading {
+      text-align: center;
+      padding: 80px 20px;
+      color: #888;
+    }
+    .loading .spinner {
+      width: 40px; height: 40px;
+      border: 3px solid #333;
+      border-top-color: #dc2626;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .route-info {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .route-chip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: #888;
+    }
+    .route-chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .route-chip .dot.red { background: #ef4444; }
+    .route-chip .dot.green { background: #22c55e; }
+  </style>
+</head>
+<body>
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <p>A carregar tracking...</p>
+  </div>
+
+  <div id="expired" class="expired" style="display:none">
+    <h2>Link expirado</h2>
+    <p>Este link de tracking SOS já não está activo.</p>
+  </div>
+
+  <div id="content" style="display:none">
+    <div class="header">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      <div>
+        <h1>Tracking SOS — KambaDrive</h1>
+      </div>
+      <div class="badge" id="liveBadge">AO VIVO</div>
+    </div>
+
+    <div id="map"></div>
+
+    <div class="info-panel">
+      <!-- Status em tempo real -->
+      <div class="status-row" id="statusRow">
+        <div class="status-dot" id="statusDot"></div>
+        <span class="status-text" id="statusText">A localizar...</span>
+        <span class="speed-badge" id="speedBadge"></span>
+      </div>
+
+      <!-- Legenda rota -->
+      <div class="route-info" id="routeInfo" style="display:none; margin-bottom:12px;">
+        <div class="route-chip"><div class="dot red"></div> Rota planeada</div>
+        <div class="route-chip"><div class="dot green"></div> Percurso real</div>
+      </div>
+
+      <!-- Veículo -->
+      <div class="section">
+        <div class="section-title">Veículo</div>
+        <div class="card">
+          <div class="row">
+            <span class="label">Modelo</span>
+            <span class="value" id="vehicleModel">—</span>
+          </div>
+          <div class="row">
+            <span class="label">Cor</span>
+            <span class="value" id="vehicleColor">—</span>
+          </div>
+          <div class="row">
+            <span class="label">Matrícula</span>
+            <span class="value plate" id="vehiclePlate">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Participantes -->
+      <div class="section">
+        <div class="section-title">Participantes</div>
+        <div class="card">
+          <div class="row">
+            <span class="label">Motorista</span>
+            <span class="value" id="driverName">—</span>
+          </div>
+          <div class="row">
+            <span class="label">Passageiro</span>
+            <span class="value" id="passengerName">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Percurso -->
+      <div class="section">
+        <div class="section-title">Percurso</div>
+        <div class="card">
+          <div class="row">
+            <span class="label">Origem</span>
+            <span class="value" id="pickupAddr" style="font-size:12px">—</span>
+          </div>
+          <div class="row">
+            <span class="label">Destino</span>
+            <span class="value" id="destAddr" style="font-size:12px">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selfies -->
+      <div class="section" id="selfieSection" style="display:none">
+        <div class="section-title">Fotos de Verificação</div>
+        <div class="selfies">
+          <div>
+            <img class="selfie-img" id="driverSelfie" src="" alt="">
+            <div class="selfie-label">Motorista</div>
+          </div>
+          <div>
+            <img class="selfie-img" id="passengerSelfie" src="" alt="">
+            <div class="selfie-label">Passageiro</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+    import { getFirestore, collection, query, where, getDocs, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyBofazNMi1OhVYo7VxI2X6iHH0N_j4kbOA",
+      authDomain: "kambadrive-6b313.firebaseapp.com",
+      projectId: "kambadrive-6b313",
+    });
+    const db = getFirestore(app);
+
+    // Obter token da URL
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("t");
+
+    if (!token) {
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("expired").style.display = "block";
+    } else {
+      init(token);
+    }
+
+    async function init(token) {
+      // Buscar alerta pelo token
+      const q = query(collection(db, "sos_alerts"), where("token", "==", token));
+      const snap = await getDocs(q);
+
+      if (snap.empty) {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("expired").style.display = "block";
+        return;
+      }
+
+      const alertDoc = snap.docs[0];
+      const alert = alertDoc.data();
+
+      // Verificar expiração
+      const expiresAt = alert.expires_at?.toDate?.() ?? new Date(0);
+      if (expiresAt < new Date() || alert.status === "resolved") {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("expired").style.display = "block";
+        return;
+      }
+
+      // Mostrar conteúdo
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("content").style.display = "block";
+
+      // Preencher dados estáticos
+      document.getElementById("vehicleModel").textContent = [alert.vehicle_model, alert.vehicle_category].filter(Boolean).join(" · ") || "—";
+      document.getElementById("vehicleColor").textContent = alert.vehicle_color || "—";
+      document.getElementById("vehiclePlate").textContent = alert.vehicle_plate || "—";
+      document.getElementById("driverName").textContent = alert.driver_name || "—";
+      document.getElementById("passengerName").textContent = alert.passenger_name || "—";
+      document.getElementById("pickupAddr").textContent = alert.pickup_address || "—";
+      document.getElementById("destAddr").textContent = alert.destination_address || "—";
+
+      // Selfies
+      const dSelfie = alert.driver_selfie_url;
+      const pSelfie = alert.passenger_selfie_url;
+      if (dSelfie || pSelfie) {
+        document.getElementById("selfieSection").style.display = "block";
+        if (dSelfie) document.getElementById("driverSelfie").src = dSelfie;
+        if (pSelfie) document.getElementById("passengerSelfie").src = pSelfie;
+      }
+
+      // Mapa
+      const pickup = alert.pickup_location;
+      const dest = alert.destination_location;
+      const centerLat = pickup?.latitude ?? -8.838;
+      const centerLng = pickup?.longitude ?? 13.234;
+
+      const map = L.map("map").setView([centerLat, centerLng], 14);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+      // Pins
+      if (pickup) {
+        L.circleMarker([pickup.latitude, pickup.longitude], {
+          radius: 7, color: "#fff", fillColor: "#22c55e", fillOpacity: 1, weight: 2
+        }).addTo(map).bindPopup("Origem");
+      }
+      if (dest) {
+        L.circleMarker([dest.latitude, dest.longitude], {
+          radius: 7, color: "#fff", fillColor: "#ef4444", fillOpacity: 1, weight: 2
+        }).addTo(map).bindPopup("Destino");
+      }
+
+      // Rota planeada (vermelha)
+      let routeLayer = null;
+      // Trajectória (verde)
+      let trajectoryLayer = null;
+
+      // Marker do motorista
+      const carSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+        <rect x="10" y="4" width="12" height="24" rx="4" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+        <rect x="11.5" y="6" width="9" height="6" rx="2" fill="#4a90d9"/>
+        <rect x="11.5" y="20" width="9" height="4" rx="1.5" fill="#fff" opacity="0.6"/>
+      </svg>`;
+      const carIcon = L.divIcon({ html: carSvg, iconSize: [32, 32], iconAnchor: [16, 16], className: "" });
+      let carMarker = null;
+
+      // Listener tempo real: posição do motorista
+      const driverId = alert.driver_id;
+      if (driverId) {
+        onSnapshot(doc(db, "drivers", driverId), (snap) => {
+          const d = snap.data();
+          if (!d) return;
+          const loc = d.current_location;
+          if (!loc || typeof loc.latitude !== "number") return;
+
+          const pos = [loc.latitude, loc.longitude];
+          const speed = (d.speed ?? 0) * 3.6; // m/s → km/h
+          const isMoving = speed > 3;
+
+          // Status
+          const statusDot = document.getElementById("statusDot");
+          const statusText = document.getElementById("statusText");
+          const speedBadge = document.getElementById("speedBadge");
+
+          if (isMoving) {
+            statusDot.className = "status-dot";
+            statusText.textContent = "Em movimento";
+            speedBadge.textContent = `${Math.round(speed)} km/h`;
+          } else {
+            statusDot.className = "status-dot stopped";
+            statusText.textContent = "Parado";
+            speedBadge.textContent = "";
+          }
+
+          // Marker
+          if (carMarker) {
+            carMarker.setLatLng(pos);
+          } else {
+            carMarker = L.marker(pos, { icon: carIcon }).addTo(map);
+          }
+          map.panTo(pos, { animate: true, duration: 1 });
+        });
+      }
+
+      // Listener: ride doc (rota + trajectória)
+      const rideId = alert.ride_id;
+      if (rideId) {
+        onSnapshot(doc(db, "rides", rideId), (snap) => {
+          const r = snap.data();
+          if (!r) return;
+
+          // route_polyline → vermelho
+          const rawRoute = r.route_polyline;
+          if (Array.isArray(rawRoute) && rawRoute.length >= 2) {
+            const pts = rawRoute
+              .map(g => [g.latitude ?? g.lat, g.longitude ?? g.lng])
+              .filter(p => p[0] != null && p[1] != null);
+            if (pts.length >= 2) {
+              if (routeLayer) map.removeLayer(routeLayer);
+              routeLayer = L.polyline(pts, { color: "#ef4444", weight: 4, opacity: 0.85 }).addTo(map);
+              document.getElementById("routeInfo").style.display = "flex";
+            }
+          }
+
+          // trajectory_path → verde
+          const rawTraj = r.trajectory_path;
+          if (Array.isArray(rawTraj) && rawTraj.length >= 2) {
+            const pts = rawTraj
+              .map(g => [g.lat ?? g.latitude, g.lng ?? g.longitude])
+              .filter(p => p[0] != null && p[1] != null);
+            if (pts.length >= 2) {
+              if (trajectoryLayer) map.removeLayer(trajectoryLayer);
+              trajectoryLayer = L.polyline(pts, { color: "#22c55e", weight: 4, opacity: 0.9 }).addTo(map);
+              document.getElementById("routeInfo").style.display = "flex";
+            }
+          }
+
+          // Fit bounds com tudo
+          const allPts = [];
+          if (pickup) allPts.push([pickup.latitude, pickup.longitude]);
+          if (dest) allPts.push([dest.latitude, dest.longitude]);
+          if (carMarker) allPts.push(carMarker.getLatLng());
+          if (allPts.length >= 2) map.fitBounds(allPts, { padding: [40, 40] });
+        });
+      }
+    }
+  </script>
+</body>
+</html>
