@@ -387,25 +387,31 @@
           const r = snap.data();
           if (!r) return;
 
-          // route_polyline → vermelho
+          // Helper: Firestore GeoPoint → [lat, lng]
+          function toLatLng(g) {
+            if (!g) return null;
+            // Firestore JS SDK: _lat/_long ou latitude/longitude
+            const lat = g.latitude ?? g._lat ?? g.lat;
+            const lng = g.longitude ?? g._long ?? g.lng;
+            if (typeof lat !== "number" || typeof lng !== "number") return null;
+            return [lat, lng];
+          }
+
+          // route_polyline → vermelho (rota planeada)
           const rawRoute = r.route_polyline;
           if (Array.isArray(rawRoute) && rawRoute.length >= 2) {
-            const pts = rawRoute
-              .map(g => [g.latitude ?? g.lat, g.longitude ?? g.lng])
-              .filter(p => p[0] != null && p[1] != null);
+            const pts = rawRoute.map(toLatLng).filter(Boolean);
             if (pts.length >= 2) {
               if (routeLayer) map.removeLayer(routeLayer);
-              routeLayer = L.polyline(pts, { color: "#ef4444", weight: 4, opacity: 0.85 }).addTo(map);
+              routeLayer = L.polyline(pts, { color: "#ef4444", weight: 4, opacity: 0.85, dashArray: "8,6" }).addTo(map);
               document.getElementById("routeInfo").style.display = "flex";
             }
           }
 
-          // trajectory_path → verde
+          // trajectory_path → verde (percurso real)
           const rawTraj = r.trajectory_path;
           if (Array.isArray(rawTraj) && rawTraj.length >= 2) {
-            const pts = rawTraj
-              .map(g => [g.lat ?? g.latitude, g.lng ?? g.longitude])
-              .filter(p => p[0] != null && p[1] != null);
+            const pts = rawTraj.map(toLatLng).filter(Boolean);
             if (pts.length >= 2) {
               if (trajectoryLayer) map.removeLayer(trajectoryLayer);
               trajectoryLayer = L.polyline(pts, { color: "#22c55e", weight: 4, opacity: 0.9 }).addTo(map);
